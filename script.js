@@ -33,25 +33,43 @@ const I18N = {
   fr: {
     language: "Langue", currency: "Devise", start: "Début de la campagne", end: "Fin de la campagne",
     revenue: "Chiffre d’affaires total", aov: "Valeur moyenne des commandes", months: "Mois",
-    prospects: "Clients potentiels", leads: "Prospects qualifiés", customers: "Clients acquis",
+    prospects: "Clients potentiels", leads: "Prospects qualifiés", customers: "Clients",
     leadRate: "Taux de réponse des prospects qualifiés",
     prospectRate: "Taux de réponse des clients potentiels",
     people: "personnes", month: "Mois",
     usd: "$ Dollar américain", eur: "€ Euro", bgn: "лв Lev bulgare",
     f1Title: "Formule 01", f1: "Clients = Chiffre d’affaires / Valeur moyenne des commandes",
     f2Title: "Formule 02",
-    f2: "Clients acquis × 100 / Taux de réponse des prospects qualifiés = Prospects qualifiés",
+    f2: "Clients × 100 / Taux de réponse des prospects qualifiés = Prospects qualifiés",
     f3Title: "Formule 03",
     f3: "Prospects qualifiés × 100 / Taux de réponse des clients potentiels = Clients potentiels",
+  },
+  bg: {
+    language: "Език", currency: "Валута",
+    start: "Начало на кампанията", end: "Край на кампанията",
+    revenue: "Общи приходи", aov: "Средна стойност на поръчката", months: "Месеци",
+    prospects: "Контакти",
+    leads: "Потенциални клиенти",
+    customers: "Клиенти",
+    leadRate: "Процент на отговор на потенциалните клиенти",
+    prospectRate: "Процент на отговор на контактите",
+    people: "души", month: "Месец",
+    usd: "$ Щатски долар", eur: "€ Евро", bgn: "лв. Български лев",
+    f1Title: "Формула 01",
+    f1: "Клиенти = Общи приходи / Средна стойност на поръчката",
+    f2Title: "Формула 02",
+    f2: "Клиенти × 100 / Процент на отговор на потенциалните клиенти = Потенциални клиенти",
+    f3Title: "Формула 03",
+    f3: "Потенциални клиенти × 100 / Процент на отговор на контактите = Контакти",
   },
 };
 const CURRENCY_SYMBOL = { USD: "$", EUR: "€", BGN: "лв" };
 
-let lang = "en";
+let lang = languageSelect.value;
 let lastModel = null;
 
 const t = (key) => I18N[lang][key];
-const numberLocale = () => (lang === "fr" ? "fr-FR" : "en-US");
+const numberLocale = () => (lang === "bg" ? "bg-BG" : lang === "fr" ? "fr-FR" : "en-US");
 const formatNumber = (v) => Math.round(v).toLocaleString(numberLocale());
 const formatPercent = (v, digits = 0) =>
   new Intl.NumberFormat(numberLocale(), {

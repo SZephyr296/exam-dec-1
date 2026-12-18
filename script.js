@@ -25,9 +25,24 @@ const I18N = {
     prospects: "Prospects", leads: "Leads", customers: "Customers",
     leadRate: "Lead Response Rate", prospectRate: "Prospect Response Rate",
     people: "people", month: "Month",
+    usd: "$ US Dollar", eur: "€ Euro", bgn: "лв Bulgarian Lev",
     f1Title: "Formula 01", f1: "Customers = Revenue / Avg. order value",
     f2Title: "Formula 02", f2: "Customers * 100 / Lead response rate = Leads",
     f3Title: "Formula 03", f3: "Leads * 100 / Prospect response rate = Prospects",
+  },
+  fr: {
+    language: "Langue", currency: "Devise", start: "Début de la campagne", end: "Fin de la campagne",
+    revenue: "Chiffre d’affaires total", aov: "Valeur moyenne des commandes", months: "Mois",
+    prospects: "Clients potentiels", leads: "Prospects qualifiés", customers: "Clients acquis",
+    leadRate: "Taux de réponse des prospects qualifiés",
+    prospectRate: "Taux de réponse des clients potentiels",
+    people: "personnes", month: "Mois",
+    usd: "$ Dollar américain", eur: "€ Euro", bgn: "лв Lev bulgare",
+    f1Title: "Formule 01", f1: "Clients = Chiffre d’affaires / Valeur moyenne des commandes",
+    f2Title: "Formule 02",
+    f2: "Clients acquis × 100 / Taux de réponse des prospects qualifiés = Prospects qualifiés",
+    f3Title: "Formule 03",
+    f3: "Prospects qualifiés × 100 / Taux de réponse des clients potentiels = Clients potentiels",
   },
 };
 const CURRENCY_SYMBOL = { USD: "$", EUR: "€", BGN: "лв" };
@@ -36,7 +51,14 @@ let lang = "en";
 let lastModel = null;
 
 const t = (key) => I18N[lang][key];
-const formatNumber = (v) => Math.round(v).toLocaleString("en-US");
+const numberLocale = () => (lang === "fr" ? "fr-FR" : "en-US");
+const formatNumber = (v) => Math.round(v).toLocaleString(numberLocale());
+const formatPercent = (v, digits = 0) =>
+  new Intl.NumberFormat(numberLocale(), {
+    style: "percent",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(v / 100);
 
 /* Whole months between the two dates (at least 1, at most MAX_MONTHS). */
 function campaignMonths() {
@@ -84,12 +106,12 @@ function update() {
 
   const leadPct = pct(m.leads, m.prospects);
   const customerPct = pct(m.customers, m.prospects);
-  $("prospectPercent").textContent = m.prospects > 0 ? "100%" : "0%";
-  $("leadPercent").textContent = `${Math.round(leadPct)}%`;
-  $("customerPercent").textContent = `${Math.round(customerPct)}%`;
+  $("prospectPercent").textContent = formatPercent(m.prospects > 0 ? 100 : 0);
+  $("leadPercent").textContent = formatPercent(leadPct);
+  $("customerPercent").textContent = formatPercent(customerPct);
 
-  $("leadRateOutput").textContent = `${m.leadRate.toFixed(2)}%`;
-  $("prospectRateOutput").textContent = `${m.prospectRate.toFixed(2)}%`;
+  $("leadRateOutput").textContent = formatPercent(m.leadRate, 2);
+  $("prospectRateOutput").textContent = formatPercent(m.prospectRate, 2);
 
   $("prospectProgress").style.width = m.prospects > 0 ? "100%" : "2%";
   $("leadProgress").style.width = `${Math.max(2, leadPct)}%`;
@@ -167,7 +189,7 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
-  if (lastModel) renderChart(lastModel);
+  update();
 }
 
 function applyCurrency() {
@@ -183,5 +205,4 @@ languageSelect.addEventListener("change", applyLanguage);
 currencySelect.addEventListener("change", applyCurrency);
 
 applyCurrency();
-update();
 applyLanguage();

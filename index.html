@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 4h18v2.6L14 13v6l-4 2v-8L3 6.6z"/></svg>
+        </span>
+        <span class="brand-text"><b>Lead</b>Predictor</span>
+      </header>
+
+      <section class="controls">
+        <label class="field">
+          <span data-i18n="language">Language</span>
+          <select id="language" class="select-control">
+            <option value="en">🇺🇸 English</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="currency">Currency</span>
+          <select id="currency" class="select-control">
+            <option value="USD">$ US Dollar</option>
+            <option value="EUR">€ Euro</option>
+            <option value="BGN">лв Bulgarian Lev</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span data-i18n="start">Campaign Start</span>
+          <input id="campaignStart" type="date" value="2026-05-08" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="end">Campaign End</span>
+          <input id="campaignEnd" type="date" value="2026-11-04" />
+        </label>
+
+        <label class="field">
+          <span data-i18n="revenue">Total Revenue</span>
+          <div class="money-input">
+            <span class="cur">$</span>
+            <input id="revenue" type="number" min="0" step="100" value="10000" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span data-i18n="aov">Avg. Order Value</span>
+          <div class="money-input">
+            <span class="cur">$</span>
+            <input id="orderValue" type="number" min="1" step="100" value="1000" />
+          </div>
+        </label>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="top-row">
+        <div class="panel chart-panel">
+          <div class="chart-wrap">
+            <div class="y-title" data-i18n="months">Months</div>
+            <div class="chart-area">
+              <div class="chart-frame" id="chartFrame">
+                <div id="chartGrid" class="chart-grid" aria-hidden="true"></div>
+                <div id="chartBars" class="chart-bars"></div>
+                <div id="tooltip" class="bar-tooltip" role="tooltip" hidden></div>
+              </div>
+              <div id="xAxis" class="x-axis"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="metrics">
+          <article class="metric-card prospects">
+            <div class="metric-title">
+              <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <span data-i18n="prospects">Prospects</span>
+              <strong id="prospectPercent">100%</strong>
+            </div>
+            <div id="prospectsValue" class="metric-value">125</div>
+            <div class="progress-track"><div id="prospectProgress" class="progress-fill"></div></div>
+          </article>
+
+          <article class="metric-card leads">
+            <div class="metric-title">
+              <span class="metric-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></span>
+              <span data-i18n="leads">Leads</span>
+              <strong id="leadPercent">20%</strong>
+            </div>
+            <div id="leadsValue" class="metric-value">25</div>
+            <div class="progress-track"><div id="leadProgress" class="progress-fill"></div></div>
+          </article>
+
+          <article class="metric-card customers">
+            <div class="metric-title">
+              <span class="metric-icon"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1.2 1.8A6 6 0 0 1 7 8V7zm12 0h-1v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8z"/></svg></span>
+              <span data-i18n="customers">Customers</span>
+              <strong id="customerPercent">8%</strong>
+            </div>
+            <div id="customersValue" class="metric-value">10</div>
+            <div class="progress-track"><div id="customerProgress" class="progress-fill"></div></div>
+          </article>
+        </aside>
+      </div>
+
+      <section class="panel sliders">
+        <label class="slider-row">
+          <span data-i18n="leadRate">Lead Response Rate</span>
+          <div class="slider-line">
+            <input id="leadRate" type="range" min="1" max="100" value="40" />
+            <output id="leadRateOutput" for="leadRate">40.00%</output>
+          </div>
+        </label>
+
+        <label class="slider-row">
+          <span data-i18n="prospectRate">Prospect Response Rate</span>
+          <div class="slider-line">
+            <input id="prospectRate" type="range" min="1" max="100" value="20" />
+            <output id="prospectRateOutput" for="prospectRate">20.00%</output>
+          </div>
+        </label>
+        <div class="formulas">
+          <div class="formula"><b data-i18n="f1Title">Formula 01</b><span data-i18n="f1">Customers = Revenue / Avg. order value</span></div>
+          <div class="formula"><b data-i18n="f2Title">Formula 02</b><span data-i18n="f2">Customers * 100 / Lead response rate = Leads</span></div>
+          <div class="formula"><b data-i18n="f3Title">Formula 03</b><span data-i18n="f3">Leads * 100 / Prospect response rate = Prospects</span></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
